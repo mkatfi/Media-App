@@ -1,0 +1,267 @@
+// @import "../../style.scss";
+
+// .navbar {
+//   @include themify($themes) {
+//     display: flex;
+//     align-items: center;
+//     justify-content: space-between;
+//     padding: 10px 20px;
+//     height: 50px;
+//     border-bottom: 1px solid themed("border");
+//     position: sticky;
+//     top: 0;
+//     background-color: themed("bg");
+//     color:themed("textColor");
+//     z-index: 999;
+
+//     .left {
+//       display: flex;
+//       align-items: center;
+//       gap: 30px;
+
+//       span {
+//         font-weight: bold;
+//         font-size: 20px;
+//         color: themed("logo");
+//       }
+
+//       .search {
+//         position: relative;
+//         display: flex;
+//         align-items: center;
+//         gap: 10px;
+//         border: 1px solid themed("border");
+//         border-radius: 5px;
+//         padding: 5px;
+
+//         input {
+//           border: none;
+//           width: 500px;
+//           background-color: transparent;
+//           color: themed("textColor");
+
+//           @include mobile{
+//             display: none;
+//           }
+
+//           @include tablet{
+//             width: 200px;
+//           }
+//         }
+//       }
+//     }
+
+//     .right {
+//       display: flex;
+//       align-items: center;
+//       gap: 20px;
+
+//       @include mobile{
+//         display: none;
+//       }
+
+//       .user {
+//         display: flex;
+//         align-items: center;
+//         gap: 10px;
+//         font-weight: 500;
+
+//         @include tablet{
+//           display: none;
+//         }
+
+//         img {
+//           width: 30px;
+//           height: 30px;
+//           border-radius: 50%;
+//           object-fit: cover;
+//         }
+
+//         span {
+//         }
+//       }
+//     }
+//   }
+// }
+
+@import "../../style.scss";
+
+.navbar {
+  @include themify($themes) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 20px;
+    height: 50px;
+    border-bottom: 1px solid themed("border");
+    position: sticky;
+    top: 0;
+    background-color: themed("bg");
+    color: themed("textColor");
+    z-index: 999;
+
+    .left {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+
+      span {
+        font-weight: bold;
+        font-size: 20px;
+        color: themed("logo");
+      }
+
+      .search {
+        position: relative;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        border: 1px solid themed("border");
+        border-radius: 5px;
+        padding: 5px;
+
+        input {
+          border: none;
+          outline: none;
+          width: 500px;
+          background-color: transparent;
+          color: themed("textColor");
+
+          @include mobile {
+            display: none;
+          }
+
+          @include tablet {
+            width: 200px;
+          }
+        }
+
+        .search-results {
+          position: absolute;
+          top: 100%;
+          left: 0;
+          right: 0;
+          z-index: 20;
+          background-color: themed("bg");
+          border: 1px solid themed("border");
+          border-radius: 5px;
+          margin-top: 4px;
+          overflow: hidden;
+          box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+
+          .search-result {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px;
+            cursor: pointer;
+            color: themed("textColor");
+
+            &:hover {
+              background-color: themed("bgSoft");
+            }
+
+            img {
+              width: 28px;
+              height: 28px;
+              border-radius: 50%;
+              object-fit: cover;
+            }
+          }
+        }
+      }
+    }
+
+    .right {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+
+      @include mobile {
+        display: none;
+      }
+
+      .user {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-weight: 500;
+
+        @include tablet {
+          display: none;
+        }
+
+        .user-link {
+          display: flex;
+          align-items: center;
+          gap: 10px;
+          text-decoration: none;
+          color: inherit;
+          white-space: nowrap;
+        }
+
+        img {
+          width: 30px;
+          height: 30px;
+          border-radius: 50%;
+          object-fit: cover;
+        }
+
+        .logout-btn {
+          border: 1px solid themed("border");
+          background-color: transparent;
+          color: themed("textColor");
+          padding: 6px 12px;
+          border-radius: 6px;
+          cursor: pointer;
+          font-size: 14px;
+          font-weight: 500;
+          white-space: nowrap;
+          transition: background-color 0.2s ease;
+
+          &:hover {
+            background-color: themed("bgSoft");
+          }
+        }
+      }
+    }
+  }
+}
+// Navbar controls are real buttons now: strip default button chrome, keep the icon look.
+.navbar {
+  .brand {
+    text-decoration: none;
+    color: inherit;
+  }
+  button.icon-btn {
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    color: inherit;
+    display: flex;
+    align-items: center;
+  }
+  .search-results {
+    max-height: 360px;
+    overflow-y: auto;
+  }
+  button.search-result {
+    width: 100%;
+    background: none;
+    border: none;
+    color: inherit;
+    text-align: left;
+    font: inherit;
+    cursor: pointer;
+    small {
+      opacity: 0.6;
+      margin-left: auto;
+    }
+  }
+  .search-empty {
+    padding: 8px;
+    font-size: 13px;
+    opacity: 0.7;
+  }
+}

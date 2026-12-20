@@ -1,24 +1,28 @@
-all: build up
+COMPOSE = docker compose -f docker-compose.yml
 
-up: build
-	 docker compose -f docker-compose.yml up -d
+.PHONY: all up build down reset logs test
+
+all: up
+
+# Build and start in the background.
+up:
+	$(COMPOSE) up -d --build
 
 build:
-	 mkdir -p ./Client/node_modules/
-	#  mkdir -p ./Server/node_modules/
-	#  mkdir -p ./Database
-	 docker compose -f docker-compose.yml build
+	$(COMPOSE) build
 
+# Stop containers. Data volumes (database and uploads) are kept.
 down:
-	 docker compose -f docker-compose.yml down -v
+	$(COMPOSE) down
 
-clean: down remove
-	 docker compose -f docker-compose.yml down --rmi all
+# DESTRUCTIVE: deletes the database and all uploaded images.
+reset:
+	@echo "This deletes ALL users, posts and images. Type 'yes' to continue:" && read ans && [ "$$ans" = "yes" ]
+	$(COMPOSE) down -v
 
-re: down up
+logs:
+	$(COMPOSE) logs -f server
 
-docker-clean:
-	 docker stop $$(docker ps -q)
-	 docker rm $$(docker ps -aq)
-	 docker rmi $$(docker images -aq)
-	 docker system prune -af
+# Backend API tests (needs a PostgreSQL reachable with the .env credentials; uses database social_test).
+test:
+	cd server && npm test

@@ -1,0 +1,211 @@
+@import "../../style.scss";
+
+.post {
+  @include themify($themes) {
+    -webkit-box-shadow: 0px 0px 25px -10px rgba(0, 0, 0, 0.38);
+    -moz-box-shadow: 0px 0px 25px -10px rgba(0, 0, 0, 0.38);
+    box-shadow: 0px 0px 25px -10px rgba(0, 0, 0, 0.38);
+    border-radius: 20px;
+    background-color: themed("bg");
+    color: themed("textColor");
+
+    .container {
+      padding: 20px;
+
+      .user {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        position: relative;
+
+        .userInfo {
+          display: flex;
+          gap: 20px;
+
+          img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            object-fit: cover;
+          }
+
+          .details {
+            display: flex;
+            flex-direction: column;
+
+            .name {
+              font-weight: 500;
+            }
+
+            .date {
+              font-size: 12px;
+            }
+          }
+        }
+        button {
+          position: absolute;
+          top: 30px;
+          right: 0;
+          border: none;
+          background-color: #f0544f;
+          padding: 5px;
+          cursor: pointer;
+          color: white;
+        }
+      }
+
+      .content {
+        margin: 20px 0px;
+
+        img {
+          width: 100%;
+          max-height: 500px;
+          object-fit: cover;
+          margin-top: 20px;
+        }
+      }
+
+      .info {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+
+        .item {
+          display: flex;
+          align-items: center;
+          gap: 10px;
+          cursor: pointer;
+          font-size: 14px;
+        }
+      }
+    }
+  }
+}
+
+// Action bar, menu and edit controls. Scoped to .post so they do not inherit the delete-button style.
+.post {
+  @include themify($themes) {
+    .date-link {
+      color: inherit;
+      font-size: inherit;
+    }
+
+    .post-menu {
+      position: relative;
+      .menu-toggle {
+        background: none;
+        border: none;
+        color: inherit;
+        cursor: pointer;
+        display: flex;
+        padding: 4px;
+        border-radius: 50%;
+        &:hover {
+          background: themed("bgSoft");
+        }
+      }
+      .menu-list {
+        position: absolute;
+        right: 0;
+        top: 34px;
+        z-index: 10;
+        min-width: 160px;
+        display: flex;
+        flex-direction: column;
+        background: themed("bg");
+        border: 1px solid themed("border");
+        border-radius: 10px;
+        box-shadow: 0 8px 24px -8px rgba(0, 0, 0, 0.4);
+        overflow: hidden;
+        button {
+          position: static;
+          background: none;
+          color: themed("textColor");
+          text-align: left;
+          padding: 10px 14px;
+          font: inherit;
+          cursor: pointer;
+          &:hover {
+            background: themed("bgSoft");
+          }
+          &.danger {
+            color: #d32f2f;
+          }
+        }
+      }
+    }
+
+    .edit-box {
+      textarea {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 10px;
+        border-radius: 8px;
+        border: 1px solid themed("border");
+        background: themed("bg");
+        color: themed("textColor");
+        font: inherit;
+        resize: vertical;
+      }
+      .edit-actions {
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+        gap: 8px;
+        margin-top: 8px;
+        .counter {
+          margin-right: auto;
+          font-size: 12px;
+          color: themed("textColorSoft");
+        }
+        button {
+          position: static;
+          border: 1px solid themed("border");
+          background: themed("bgSoft");
+          color: themed("textColor");
+          padding: 6px 14px;
+          border-radius: 8px;
+          cursor: pointer;
+          &:last-child {
+            background: #5271ff;
+            border-color: #5271ff;
+            color: white;
+          }
+          &:disabled {
+            opacity: 0.6;
+            cursor: default;
+          }
+        }
+      }
+    }
+
+    .post-notice {
+      margin: 6px 0 0;
+      font-size: 13px;
+      color: #2e7d32;
+    }
+
+    .info {
+      button.item {
+        background: none;
+        border: none;
+        padding: 0;
+        font: inherit;
+        color: inherit;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        &:disabled {
+          opacity: 0.6;
+        }
+      }
+    }
+
+    .content p {
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+  }
+}
+

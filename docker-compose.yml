@@ -1,63 +1,62 @@
-version: '3.9'
-
+# Production-style stack: PostgreSQL + API + web client.
+# Settings come from .env (copy .env.example to .env and fill in the secrets first).
 services:
-  frontend:
-    build:
-      context: ./Client
-    container_name: frontend
-    ports:
-      - "3000:3000"
-    depends_on:
-      - backend
-    volumes:
-      - ./Client/frontend/:/app
+  db:
+    image: postgres:16-alpine
+    container_name: social-db
+    restart: unless-stopped
     environment:
-      - NEXT_PUBLIC_API_URL=http://localhost:3000/
-    networks:
-      - app-network
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: ${DB_NAME}
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER} -d ${DB_NAME}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
 
-  # backend:
-  #   build:
-  #     context: ./Server
-  #   container_name: backend
-  #   ports:
-  #     - "3001:3000"
-  #   depends_on:
-  #     - db
-  #   environment:
-  #     - DATABASE_HOST=postgres_db
-  #     - DATABASE_PORT=5432
-  #     - DATABASE_USER=postgres
-  #     - DATABASE_PASSWORD=postgres
-  #     - DATABASE_NAME=mydatabase
-  #   volumes:
-  #     - ./Server/backend:/app
-  #   networks:
-  #     - app-network
+  server:
+    build: ./server
+    container_name: social-api
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      PORT: 8800
+      DB_HOST: db
+      DB_PORT: 5432
+      DB_USER: ${DB_USER}
+      DB_PASSWORD: ${DB_PASSWORD}
+      DB_NAME: ${DB_NAME}
+      JWT_SECRET: ${JWT_SECRET}
+      CLIENT_URL: ${CLIENT_URL:-http://localhost:3000}
+      COOKIE_SECURE: ${COOKIE_SECURE:-false}
+      TRUST_PROXY: ${TRUST_PROXY:-false}
+      UPLOAD_DIR: /app/uploads
+    ports:
+      - "${API_PORT:-8800}:8800"
+    volumes:
+      - uploads:/app/uploads
+    depends_on:
+      db:
+        condition: service_healthy
 
-  # db:
-  #   image: postgres:15
-  #   container_name: postgres_db
-  #   ports:
-  #     - "5432:5432"
-  #   environment:
-  #     - POSTGRES_USER=postgres
-  #     - POSTGRES_PASSWORD=postgres
-  #     - POSTGRES_DB=mydatabase
-  #   volumes:
-  #     - /home/adihaj/Desktop/Purience/Database:/var/lib/postgresql/data
-  #   networks:
-  #     - app-network
+  client:
+    build:
+      context: ./client
+      args:
+        REACT_APP_API_URL: ${REACT_APP_API_URL:-http://localhost:8800}
+    container_name: social-client
+    restart: unless-stopped
+    ports:
+      - "${CLIENT_PORT:-3000}:80"
+    volumes:
+      - uploads:/usr/share/nginx/upload:ro
+    depends_on:
+      server:
+        condition: service_healthy
 
-  # adminer:
-  #   container_name: adminer
-  #   image: adminer
-  #   ports:
-  #     - "8081:8080"
-  #   networks:
-  #     - app-network
-  #   restart: always
-
-networks:
-  app-network:
-    driver: bridge
+volumes:
+  db_data:
+  uploads:

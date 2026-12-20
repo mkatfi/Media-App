@@ -1,0 +1,56 @@
+@import "../../style.scss";
+
+.status-message {
+  @include themify($themes) {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding: 20px;
+    text-align: center;
+    color: themed("textColorSoft");
+    font-size: 14px;
+  }
+
+  &.status-error {
+    color: #d32f2f;
+  }
+
+  .status-action {
+    border: 1px solid currentColor;
+    background: none;
+    color: inherit;
+    border-radius: 8px;
+    padding: 6px 12px;
+    cursor: pointer;
+  }
+}
+
+.form-error {
+  color: #d32f2f;
+  font-size: 13px;
+  margin: 6px 0;
+}
+
+.load-more {
+  @include themify($themes) {
+    display: block;
+    margin: 0 auto 20px;
+    padding: 10px 20px;
+    border-radius: 10px;
+    border: 1px solid themed("border");
+    background: themed("bgSoft");
+    color: themed("textColor");
+    cursor: pointer;
+  }
+  &:disabled {
+    opacity: 0.6;
+    cursor: default;
+  }
+}
+
+.page-status {
+  padding: 40px;
+  text-align: center;
+}
