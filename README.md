@@ -1,4 +1,4 @@
-# lamasocial – Docker + PostgreSQL
+# social Media app – Docker + PostgreSQL
 
 ## Quick start (local)
 
